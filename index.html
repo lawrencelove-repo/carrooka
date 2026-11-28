@@ -322,6 +322,24 @@ margin-right: auto;
 }
 
 .modal{overflow:auto;max-height:80vh}
+#swap-turn-order, #swap-turn-order:hover, #swap-turn-order:focus {
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  letter-spacing: normal;
+}
+#swap-turn-order:focus-visible { outline: 2px solid #ed2224; }
+#swap-turn-order-dialog {
+  width: min(400px, calc(100% - 32px));
+  padding: 25px;
+  border: 0;
+  text-align: center;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, .2);
+}
+#swap-turn-order-dialog::backdrop { background: rgba(173, 173, 173, .5); }
+#swap-turn-order-dialog h2 { font-size: 22px; }
 </style>
 </head>
 <body itemtype='https://schema.org/WebPage' itemscope='itemscope' onload="reset();">
@@ -344,7 +362,7 @@ margin-right: auto;
 </map>       
                   
 				<div class="elementor-widget-container" style="text-align: center">     
-          <h1 class="elementor-heading-title elementor-size-default"><span class="dot" id="striker1" onclick="striker_click()"></span>&nbsp;<span id="p1Name" onclick="p1Name_click(this)"></span> - <span id="p2Name" onclick="p2Name_click(this)"></span>&nbsp;<span class="dot" id="striker2" onclick="striker_click()"></span></h1>	
+          <h1 class="elementor-heading-title elementor-size-default"><span class="dot" id="striker1" onclick="striker_click()"></span>&nbsp;<span id="p1Name" onclick="p1Name_click(this)"></span> <button type="button" id="swap-turn-order" aria-label="Swap turn order" aria-haspopup="dialog" onclick="openSwapTurnOrder()">-</button> <span id="p2Name" onclick="p2Name_click(this)"></span>&nbsp;<span class="dot" id="striker2" onclick="striker_click()"></span></h1>	
 			<h1 class="elementor-heading-title elementor-size-default" style="font-size: 5em" onclick="toggleModal();"><span id="p1-display">0</span> - <span id="p2-display">0</span></h1>	
           <h3>Current break: <span id="currBreak">0</span></h3>
                   </div>
@@ -548,6 +566,14 @@ margin-right: auto;
 </div>
 
 
+<dialog id="swap-turn-order-dialog" aria-labelledby="swap-turn-order-title">
+  <form method="dialog">
+    <h2 id="swap-turn-order-title">Swap Turn Order?</h2>
+    <p id="swap-turn-order-summary"></p>
+    <button value="cancel" autofocus>Cancel</button>
+    <button type="button" onclick="confirmSwapTurnOrder()">Swap</button>
+  </form>
+</dialog>
 <script>
 var p1AddButton = document.querySelector("#p1-add");
 var p1MinusButton = document.querySelector("#p1-minus");
@@ -1253,12 +1279,46 @@ function createArray(length) {
 }
 
 var past = [], future = [];
+var orderSwapped = false;
+var swapDialog = document.getElementById('swap-turn-order-dialog');
+
+function openSwapTurnOrder() {
+  document.getElementById('swap-turn-order-summary').textContent =
+    player2Name + ' will be Player 1 and ' + player1Name +
+    ' will be Player 2. Each player keeps their score and current turn status.';
+  swapDialog.showModal();
+}
+
+function swapPlayerNames() {
+  [player1Name, player2Name] = [player2Name, player1Name];
+  orderSwapped = !orderSwapped;
+  setNames();
+}
+
+function confirmSwapTurnOrder() {
+  past.push(snapshot());
+  future.length = 0;
+  swapPlayerNames();
+  [p1Score, p2Score] = [p2Score, p1Score];
+  playersTurn = playersTurn === 'p1' ? 'p2' : 'p1';
+  striker1.style.display = playersTurn === 'p1' ? 'inline-block' : 'none';
+  striker2.style.display = playersTurn === 'p2' ? 'inline-block' : 'none';
+  hideBonus('p1');
+  hideBonus('p2');
+  if (turnsRemaining > 1) showBonus(playersTurn);
+  p1Display.textContent = p1Mod.textContent = p1Score;
+  p2Display.textContent = p2Mod.textContent = p2Score;
+  logIt('Swapped player order: ' + player1Name + ' / ' + player2Name);
+  swapDialog.close();
+}
+
 var boardControls = [redCounter, yellowCounter, greenCounter, brownCounter, blueCounter, pinkCounter, blackCounter, striker1, striker2, foulButton, missButton, winnerText];
 function snapshot() {
-  return { values: [p1Score,p2Score,currBreak,playersTurn,turnsRemaining,finalColoursShown,endPlay,gameOver,messageDisplayed,redCount,yellowCount,greenCount,brownCount,blueCount,pinkCount,blackCount,gameLog,currentPosition],
+  return { orderSwapped, values: [p1Score,p2Score,currBreak,playersTurn,turnsRemaining,finalColoursShown,endPlay,gameOver,messageDisplayed,redCount,yellowCount,greenCount,brownCount,blueCount,pinkCount,blackCount,gameLog,currentPosition],
     actions: actions.slice(), styles: boardControls.map(el => el.style.cssText), winner: winnerText.textContent, hidden: winnerText.hidden };
 }
 function restore(state) {
+  if (orderSwapped !== state.orderSwapped) swapPlayerNames();
   [p1Score,p2Score,currBreak,playersTurn,turnsRemaining,finalColoursShown,endPlay,gameOver,messageDisplayed,redCount,yellowCount,greenCount,brownCount,blueCount,pinkCount,blackCount,gameLog,currentPosition] = state.values;
   actions = state.actions.slice();
   boardControls.forEach((el,index) => { el.style.cssText = state.styles[index]; });
