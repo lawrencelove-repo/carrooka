@@ -359,12 +359,51 @@ margin-right: auto;
 }
 .player-label > .dot { flex: none; }
 #swap-turn-order { vertical-align: middle; }
+.scorekeeper-heading { position: relative; padding-inline: 54px; }
+#open-settings {
+  position: absolute;
+  inset: 0 8px auto auto;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  font: 24px/1 system-ui, sans-serif;
+  letter-spacing: normal;
+}
+#game-settings { width: min(460px, calc(100% - 32px)); max-height: 85vh; padding: 20px; border: 0; }
+#game-settings::backdrop { background: rgba(173, 173, 173, .5); }
+#game-settings label { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-block: 6px; }
+#game-settings label[hidden] { display: none; }
+#game-settings input[type="text"] { width: 62%; min-width: 0; font: inherit; }
+#game-settings fieldset { margin: 8px 0; }
+.settings-actions { display: flex; justify-content: end; gap: 8px; }
+#group-scores {
+  display: grid;
+  grid-template-columns: repeat(var(--score-columns, 2), minmax(0, 1fr));
+  gap: 8px;
+  max-width: 800px;
+  margin-inline: auto;
+  padding-inline: 8px;
+}
+#group-scores[hidden] { display: none; }
+.group-score { padding: 6px 2px; border-bottom: 2px solid transparent; overflow-wrap: anywhere; }
+.group-score.active { border-color: #ed2224; }
+.group-score h2 { font-size: clamp(1rem, 3.5vw, 2.25rem); }
+.group-score strong { display: block; font: 400 clamp(2rem, 8vw, 5rem)/1.1 Oswald, sans-serif; }
+#current-shooter { overflow-wrap: anywhere; }
+#advance-turn { font: inherit; color: inherit; letter-spacing: normal; border-color: transparent; padding: 4px 8px; }
+#advance-turn:hover, #advance-turn:focus-visible { border-color: #ed2224; background: transparent; }
+#advance-turn:disabled { cursor: default; }
+#score-adjustments { display: grid; gap: 8px; margin-bottom: 12px; }
+.score-adjustment { display: grid; grid-template-columns: minmax(0, 1fr) auto 3ch auto; align-items: center; gap: 4px; }
+.score-adjustment span { overflow-wrap: anywhere; }
+.score-adjustment button { padding: 8px; min-width: 32px; letter-spacing: 0; }
 </style>
 </head>
 <body itemtype='https://schema.org/WebPage' itemscope='itemscope' onload="initializeFrame();">
 
 	
-				<div class="elementor-widget-container center">
+				<div class="elementor-widget-container center scorekeeper-heading">
+      <button id="open-settings" type="button" aria-label="Game settings" title="Game settings" aria-haspopup="dialog" onclick="openGameSettings()">⚙</button>
       <h1 style="text-align: center;"><img width="388" height="62"   alt="carrooka logo" src="https://carrooka.com/wp-content/uploads/2021/02/logo.svg" class="custom-logo astra-logo-svg"  />
       </h1>
  </div>
@@ -381,8 +420,12 @@ margin-right: auto;
 </map>       
                   
 				<div class="elementor-widget-container" style="text-align: center">     
+          <div id="two-player-scores">
           <h1 class="elementor-heading-title elementor-size-default player-names"><span class="player-label"><span class="dot" id="striker1" onclick="striker_click()"></span><span id="p1Name" onclick="p1Name_click(this)"></span></span> <button type="button" id="swap-turn-order" aria-label="Swap turn order" aria-haspopup="dialog" onclick="openSwapTurnOrder()">-</button> <span class="player-label"><span id="p2Name" onclick="p2Name_click(this)"></span><span class="dot" id="striker2" onclick="striker_click()"></span></span></h1>	
 			<h1 class="elementor-heading-title elementor-size-default" style="font-size: 5em" onclick="toggleModal();"><span id="p1-display">0</span> - <span id="p2-display">0</span></h1>	
+          </div>
+          <h3 id="current-shooter" aria-live="polite" hidden><button type="button" id="advance-turn" title="Pass the turn"></button></h3>
+          <div id="group-scores" hidden></div>
           <h3>Current break: <span id="currBreak">0</span></h3>
                   </div>
         
@@ -421,38 +464,7 @@ margin-right: auto;
     <div class="modal">
       <label class="button-close" for="modal-state">×</label>
       <h2>Score Modification</h2>
-      <div id="p1Section" class="dateTime">
-        <div class="day">Player 1 Score</div>
-        <div class="time">
-          
-          <svg viewBox="0 0 448 512" width="10" title="minus-square" onclick="minus('p1');">
-            <path d="M400 32H48C21.5 32 0 53.5 0 80v352c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V80c0-26.5-21.5-48-48-48zM92 296c-6.6 0-12-5.4-12-12v-56c0-6.6 5.4-12 12-12h264c6.6 0 12 5.4 12 12v56c0 6.6-5.4 12-12 12H92z" />
-          </svg>
-
-          <span id="p1-mod">0</span>
-            
-            <svg viewBox="0 0 448 512" width="10" title="plus-square" onclick="plus('p1');">
-              <path d="M400 32H48C21.5 32 0 53.5 0 80v352c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V80c0-26.5-21.5-48-48-48zm-32 252c0 6.6-5.4 12-12 12h-92v92c0 6.6-5.4 12-12 12h-56c-6.6 0-12-5.4-12-12v-92H92c-6.6 0-12-5.4-12-12v-56c0-6.6 5.4-12 12-12h92v-92c0-6.6 5.4-12 12-12h56c6.6 0 12 5.4 12 12v92h92c6.6 0 12 5.4 12 12v56z" />
-            </svg>
-          </div>
-      </div>
-      <br>
-      <div id="p2section" class="dateTime">
-        <div class="day">Player 2 Score</div>
-        <div class="time">
-          
-          <svg viewBox="0 0 448 512" width="10" title="minus-square" onclick="minus('p2');">
-            <path d="M400 32H48C21.5 32 0 53.5 0 80v352c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V80c0-26.5-21.5-48-48-48zM92 296c-6.6 0-12-5.4-12-12v-56c0-6.6 5.4-12 12-12h264c6.6 0 12 5.4 12 12v56c0 6.6-5.4 12-12 12H92z" />
-          </svg>
-
-          <span id="p2-mod">0</span>
-            
-            <svg viewBox="0 0 448 512" width="10" title="plus-square" onclick="plus('p2');">
-              <path d="M400 32H48C21.5 32 0 53.5 0 80v352c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V80c0-26.5-21.5-48-48-48zm-32 252c0 6.6-5.4 12-12 12h-92v92c0 6.6-5.4 12-12 12h-56c-6.6 0-12-5.4-12-12v-92H92c-6.6 0-12-5.4-12-12v-56c0-6.6 5.4-12 12-12h92v-92c0-6.6 5.4-12 12-12h56c6.6 0 12 5.4 12 12v92h92c6.6 0 12 5.4 12 12v56z" />
-            </svg>
-          </div>
-      </div>
-      <br>
+      <div id="score-adjustments"></div>
       <div id="turnsSection" class="dateTime">
         <div class="day">Remaining Turns</div>
          <div class="time">
@@ -585,6 +597,26 @@ margin-right: auto;
 </div>
 
 
+<dialog id="game-settings" aria-labelledby="game-settings-title">
+  <form id="game-settings-form">
+    <h2 id="game-settings-title">Game settings</h2>
+    <label>Players
+      <select id="player-count">
+        <option value="2">2 players</option>
+        <option value="3">3 players</option>
+        <option value="4">4 players</option>
+      </select>
+    </label>
+    <label id="team-option">Play in two teams of two <input type="checkbox" id="play-in-teams"></label>
+    <p id="format-locked" hidden>Reset the frame to change the number of players or switch team mode.</p>
+    <div id="roster-fields"></div>
+    <div class="settings-actions">
+      <button type="button" onclick="gameSettings.close()">Cancel</button>
+      <button type="submit">Save</button>
+    </div>
+  </form>
+</dialog>
+
 <dialog id="swap-turn-order-dialog" aria-labelledby="swap-turn-order-title">
   <form method="dialog">
     <h2 id="swap-turn-order-title">Swap Turn Order?</h2>
@@ -603,8 +635,6 @@ var p1Display = document.querySelector("#p1-display");
 var p2Display = document.querySelector("#p2-display");
 var currBreakDisplay = document.querySelector("#currBreak");
 
-var p1Mod = document.querySelector("#p1-mod");
-var p2Mod = document.querySelector("#p2-mod");
 var turnsMod = document.querySelector("#turnsMod");
 var redMod = document.querySelector("#redMod");
 var yellowMod = document.querySelector("#yellowMod");
@@ -619,8 +649,14 @@ var winnerText = document.querySelector("#winner-display");
 var p1Name = document.querySelector("#p1Name");
 var p2Name = document.querySelector("#p2Name");
 
-var p1Score = 0;
-var p2Score = 0;
+const defaultPlayers = ['Player 1', 'Player 2', 'Player 3', 'Player 4'];
+const defaultTeams = ['Team 1', 'Team 2'];
+const teamOrder = ['p1', 'p3', 'p2', 'p4'];
+let playerNames = defaultPlayers.slice();
+let teamNames = defaultTeams.slice();
+let playerCount = 2;
+let teamsEnabled = false;
+let scores = [0, 0, 0, 0];
 var currBreak = 0;
 var playersTurn = 'p1';
 var turnsRemaining = 1;
@@ -654,54 +690,11 @@ var foulButton = document.querySelector("#foulButton");
 var missButton = document.querySelector("#missButton");
 
 
-var player1Name = 'Player 1';
-var player2Name = 'Player 2'; 
 
 const capitalize = (s) => {
   if (typeof s !== 'string') return ''
   return s.charAt(0).toUpperCase() + s.slice(1)
 }
-
-/*
-p1AddButton.addEventListener("click", function(){
-	if (!gameOver) { 
-		p1Score++;
-		p1Display.textContent = p1Score;
-    p1Mod.textContent = p1Score;
-	}
-})
-
-p1MinusButton.addEventListener("click", function(){
-	if (!gameOver && p1Score > 0) { 
-		p1Score--;
-		p1Display.textContent = p1Score;
-    p1Mod.textContent = p1Score;
-	}
-	if (p1Score <= 0) {
-		alert("You cannot make score a negative number");
-	}
-})
-
-p2AddButton.addEventListener("click", function(){
-	if (!gameOver) {
-		p2Score++;
-		p2Display.textContent = p2Score;
-    p2Mod.textContent = p2Score;
-	}
-})
-
-p2MinusButton.addEventListener("click", function(){
-	if (!gameOver && p2Score > 0) { 
-		p2Score--;
-		p2Display.textContent = p2Score;
-    p2Mod.textContent = p2Score;
-	}
-	if (p2Score <= 0) {
-		alert("You cannot make score a negative number");
-	}
-})
-*/
-
 
 resetButton.addEventListener("click", function(){
   if (confirm("Are you sure?") == true)   {
@@ -724,16 +717,8 @@ function reset() {
   actions = [];
   past.length = future.length = 0;
   currentPosition = 0;
-	p1Score = 0; 
-	p2Score = 0;
+  scores.fill(0);
   currBreak = 0;
-	p1Display.textContent =0;
-	p2Display.textContent =0;
-	p1Mod.textContent =0;
-	p2Mod.textContent =0;
-	/*winnerText.textContent = "";
-	/*p1Display.classList.remove("winner");
-	p2Display.classList.remove("winner");*/
 	endPlay = false;
   gameOver = false;
   messageDisplayed = false;
@@ -749,6 +734,84 @@ function reset() {
   
   gameLog = '';
   setModCounts();
+  renderScoreboard();
+}
+
+function scoreIndex(player) {
+  const index = Number(player[1]) - 1;
+  return teamsEnabled ? Math.floor(index / 2) : index;
+}
+
+function scoreNames() {
+  return teamsEnabled ? teamNames : playerNames.slice(0, playerCount);
+}
+
+function activeScores() {
+  return scores.slice(0, teamsEnabled ? 2 : playerCount);
+}
+
+function adjustScore(index, points) {
+  if (index >= scoreNames().length) return;
+  scores[index] += points;
+  logIt(scoreNames()[index] + ' Mod [Score ' + (points > 0 ? '+1' : '-1') + ']');
+  setValues('p' + (index + 1), 'Mod [Score ' + (points > 0 ? '+1' : '-1') + ']', 0, points, 'undoMod');
+}
+
+function renderScoreboard() {
+  const legacyLayout = playerCount === 2;
+  const names = scoreNames();
+  const currentIndex = scoreIndex(playersTurn);
+  document.getElementById('two-player-scores').hidden = !legacyLayout;
+  const group = document.getElementById('group-scores');
+  group.hidden = legacyLayout;
+  group.style.setProperty('--score-columns', names.length);
+  const shooter = document.getElementById('current-shooter');
+  shooter.hidden = legacyLayout || gameOver;
+  const advance = document.getElementById('advance-turn');
+  const activeName = playerNames[Number(playersTurn[1]) - 1];
+  advance.textContent = activeName + (turnsRemaining > 1 ? ' · Bonus shot' : '');
+  advance.setAttribute('aria-label', activeName + ' is up. Pass the turn');
+  if (gameOver) showResult();
+  p1Display.textContent = scores[0];
+  p2Display.textContent = scores[1];
+  if (!legacyLayout) {
+    group.replaceChildren(...names.map((name, index) => {
+      const card = document.createElement('div');
+      card.className = 'group-score' + (index === currentIndex && !gameOver ? ' active' : '');
+      const title = document.createElement('h2');
+      title.textContent = name;
+      const total = document.createElement('strong');
+      total.textContent = scores[index];
+      card.append(title, total);
+      return card;
+    }));
+  }
+  const adjustments = document.getElementById('score-adjustments');
+  if (adjustments.children.length !== names.length) {
+    adjustments.replaceChildren(...names.map((name, index) => {
+      const row = document.createElement('div');
+      row.className = 'score-adjustment';
+      const label = document.createElement('span');
+      const total = document.createElement('output');
+      const subtract = document.createElement('button');
+      const add = document.createElement('button');
+      subtract.type = add.type = 'button';
+      subtract.textContent = '−';
+      add.textContent = '+';
+      subtract.addEventListener('click', () => minus('p' + (index + 1)));
+      add.addEventListener('click', () => plus('p' + (index + 1)));
+      row.append(label, subtract, total, add);
+      return row;
+    }));
+  }
+  names.forEach((name, index) => {
+    const [label, subtract, total, add] = adjustments.children[index].children;
+    label.textContent = name;
+    subtract.setAttribute('aria-label', 'Subtract a point from ' + name);
+    total.textContent = scores[index];
+    add.setAttribute('aria-label', 'Add a point to ' + name);
+    subtract.disabled = add.disabled = gameOver;
+  });
 }
 
 function counter_click(elem) {
@@ -842,10 +905,10 @@ function changeName(name, elem) {
   //alert(elem.id);
   var currentName = '';
   if (name == 'Player 1') {
-    currentName = player1Name;
+    currentName = playerNames[0];
   }
   else {
-    currentName = player2Name;
+    currentName = playerNames[1];
   }
   
   let newName = prompt("Who is " + name + "?", currentName);
@@ -854,13 +917,14 @@ function changeName(name, elem) {
     text = "User cancelled the prompt.";
   } else {
     if (name == 'Player 1') {
-      player1Name = newName;
+      playerNames[0] = newName;
     }
     else {
-      player2Name = newName;
+      playerNames[1] = newName;
     }
     
     setNames();
+    renderScoreboard();
     saveFrame();
   }
 }
@@ -876,17 +940,11 @@ function hideBonus(num) {
 }
 
 function switchPlayers() {
-  if (playersTurn == 'p1') {
-		playersTurn = 'p2';
-    striker1.style.display = 'none';
-    striker2.style.display = 'inline-block';
-  }
-  else {
-		playersTurn = 'p1';
-    striker1.style.display = 'inline-block';
-    striker2.style.display = 'none';
-  }
-  
+  const order = teamsEnabled ? teamOrder : ['p1', 'p2', 'p3', 'p4'].slice(0, playerCount);
+  playersTurn = order[(order.indexOf(playersTurn) + 1) % order.length];
+  striker1.style.display = playersTurn === 'p1' ? 'inline-block' : 'none';
+  striker2.style.display = playersTurn === 'p2' ? 'inline-block' : 'none';
+
   currBreak = 0;
   currBreakDisplay.textContent = currBreak;
   
@@ -907,8 +965,8 @@ function switchPlayers() {
 }
 
 function setNames() {
-  p1Name.textContent = player1Name;
-  p2Name.textContent = player2Name;
+  p1Name.textContent = playerNames[0];
+  p2Name.textContent = playerNames[1];
 }
 
 function resetCounters() {
@@ -1021,23 +1079,8 @@ function updateScore(color) {
       }
       break;
   }
-  //alert(points);
-  
-  if (playersTurn == 'p1') {
-		p1Score += points;
-		p1Display.textContent = p1Score;
-    p1Mod.textContent = p1Score;
-    //if (color != 'red') playersTurn = 'p2';
-    logIt2('p1', capitalize(color), -1, points, capitalize(color) + ' ' + points);
-  }
-  else {
-		p2Score += points;
-		p2Display.textContent = p2Score;
-    p2Mod.textContent = p2Score;
-    //if (color != 'red') playersTurn = 'p1';
-    
-    logIt2('p2', capitalize(color), -1, points, capitalize(color) + ' ' + points);
-  }
+  scores[scoreIndex(playersTurn)] += points;
+  logIt2(playersTurn, capitalize(color), -1, points, capitalize(color) + ' ' + points);
   setModCounts();
   
   currBreak += points;
@@ -1045,39 +1088,16 @@ function updateScore(color) {
 }
 
 function continuePlay(availablePoints) {
-  if(!endPlay) {
-    return true;
-  }
-  if (!gameOver) {
-    if (Math.abs(p1Score - p2Score) > availablePoints) {
-      // temporary alert during testing
-      var name;
-      if (playersTurn == 'p1') {
-        name = player2Name;
-      }
-      else {
-        name = player1Name;
-      }
-      
-      alert('There are not enough points remianing for ' + name + ' to come back and win.  Game over.');
-      alert(gameLog);
-      messageDisplayed = true;
-      //alert(gameLog);
-      
-      declareWinner() 
-      return false;
-    }
-    else {
-      return true;
-    }
-    
+  if (!endPlay) return true;
+  if (gameOver) return false;
+  const [leader, runnerUp] = activeScores().slice().sort((a, b) => b - a);
+  if (leader - runnerUp <= availablePoints) return true;
 
-  }
-  else {
-    return false;
-  }
-  //declareWinner() 
-  //return false;
+  alert('The lead is greater than the points remaining. Game over.');
+  alert(gameLog);
+  messageDisplayed = true;
+  declareWinner();
+  return false;
 }
 
 function setModCounts() {
@@ -1105,18 +1125,18 @@ function declareWinner() {
   }
   messageDisplayed = true;
   
-  if (p1Score === p2Score) {
-    winnerText.textContent = "Draw!";
-  } else if (p1Score > p2Score) {
-    winnerText.textContent = player1Name + " wins!";
-  }
-  else {
-    winnerText.textContent = player2Name + " wins!";
-  }
+  showResult();
+}
+
+function showResult() {
+  const totals = activeScores();
+  const topScore = Math.max(...totals);
+  const leaders = totals.map((score, index) => score === topScore ? index : -1).filter(index => index >= 0);
+  winnerText.textContent = leaders.length === 1 ? scoreNames()[leaders[0]] + ' wins!' : 'Draw!';
 }
 
 function logIt(msg) {
-  gameLog += msg + ' (' + p1Score + '-' + p2Score +')\n';
+  gameLog += msg + ' (' + activeScores().join('-') +')\n';
 }
 
 function showLog_click() {
@@ -1124,26 +1144,9 @@ function showLog_click() {
   alert(JSON.stringify(actions));
 }
 
-function minus(val, diff = 0) {
-  
-  if (val == 'p1' && diff > 0) {
-    p1Score -= diff;
-  }
-  else if (val == 'p2' && diff > 0) {
-    p2Score -= diff;
-  }
-  
-  if (val == 'p1') {
-        if (diff == 0) p1Score--;
-        p1Display.textContent = p1Score;
-        p1Mod.textContent = p1Score;
-        if (diff == 0) logIt2('p1', 'Mod [Score -1]', 0, -1, 'undoMod');
-  }
-  else if (val == 'p2') {
-        if (diff == 0) p2Score--;
-        p2Display.textContent = p2Score;
-        p2Mod.textContent = p2Score;
-        if (diff == 0) logIt2('p2', 'Mod [Score -1]', 0, -1, 'undoMod');
+function minus(val) {
+  if (/^p[1-4]$/.test(val)) {
+    adjustScore(Number(val[1]) - 1, -1);
   }
   else if (val == 'turns') {
     turnsRemaining--;
@@ -1197,18 +1200,8 @@ function minus(val, diff = 0) {
 }
 
 function plus(val) {
-
-  if (val == 'p1') {
-        p1Score++;
-        p1Display.textContent = p1Score;
-        p1Mod.textContent = p1Score;
-        logIt2('P1', 'Mod [Score +1]', 0, 1, 'undoMod');
-  }
-  else if (val == 'p2') {
-        p2Score++;
-        p2Display.textContent = p2Score;
-        p2Mod.textContent = p2Score;
-        logIt2('P2', 'Mod [Score +1]', 0, 1, 'undoMod');
+  if (/^p[1-4]$/.test(val)) {
+    adjustScore(Number(val[1]) - 1, 1);
   }
   else if (val == 'turns') {
     turnsRemaining++;
@@ -1269,7 +1262,7 @@ function toggleModal() {
 }
 
 function logIt2(player, action, cc, sc, undo) {
-  logIt(capitalize(player) + ' ' + action);
+  logIt((playerNames[Number(player[1]) - 1] || capitalize(player)) + ' ' + action);
   setValues(player, action, cc, sc, undo);
 }
 
@@ -1305,13 +1298,13 @@ var swapDialog = document.getElementById('swap-turn-order-dialog');
 
 function openSwapTurnOrder() {
   document.getElementById('swap-turn-order-summary').textContent =
-    player2Name + ' will be Player 1 and ' + player1Name +
+    playerNames[1] + ' will be Player 1 and ' + playerNames[0] +
     ' will be Player 2. Each player keeps their score and current turn status.';
   swapDialog.showModal();
 }
 
 function swapPlayerNames() {
-  [player1Name, player2Name] = [player2Name, player1Name];
+  [playerNames[0], playerNames[1]] = [playerNames[1], playerNames[0]];
   orderSwapped = !orderSwapped;
   setNames();
 }
@@ -1320,49 +1313,52 @@ function confirmSwapTurnOrder() {
   past.push(snapshot());
   future.length = 0;
   swapPlayerNames();
-  [p1Score, p2Score] = [p2Score, p1Score];
+  [scores[0], scores[1]] = [scores[1], scores[0]];
   playersTurn = playersTurn === 'p1' ? 'p2' : 'p1';
   striker1.style.display = playersTurn === 'p1' ? 'inline-block' : 'none';
   striker2.style.display = playersTurn === 'p2' ? 'inline-block' : 'none';
   hideBonus('p1');
   hideBonus('p2');
   if (turnsRemaining > 1) showBonus(playersTurn);
-  p1Display.textContent = p1Mod.textContent = p1Score;
-  p2Display.textContent = p2Mod.textContent = p2Score;
-  logIt('Swapped player order: ' + player1Name + ' / ' + player2Name);
+  renderScoreboard();
+  logIt('Swapped player order: ' + playerNames[0] + ' / ' + playerNames[1]);
   swapDialog.close();
   saveFrame();
 }
 
 var boardControls = [redCounter, yellowCounter, greenCounter, brownCounter, blueCounter, pinkCounter, blackCounter, striker1, striker2, foulButton, missButton, winnerText];
 function snapshot() {
-  return { orderSwapped, values: [p1Score,p2Score,currBreak,playersTurn,turnsRemaining,finalColoursShown,endPlay,gameOver,messageDisplayed,redCount,yellowCount,greenCount,brownCount,blueCount,pinkCount,blackCount,gameLog,currentPosition],
+  return { orderSwapped, extraScores: scores.slice(2), values: [scores[0],scores[1],currBreak,playersTurn,turnsRemaining,finalColoursShown,endPlay,gameOver,messageDisplayed,redCount,yellowCount,greenCount,brownCount,blueCount,pinkCount,blackCount,gameLog,currentPosition],
     actions: actions.slice(), styles: boardControls.map(el => el.style.cssText), winner: winnerText.textContent, hidden: winnerText.hidden };
 }
 function restore(state) {
   if (orderSwapped !== state.orderSwapped) swapPlayerNames();
-  [p1Score,p2Score,currBreak,playersTurn,turnsRemaining,finalColoursShown,endPlay,gameOver,messageDisplayed,redCount,yellowCount,greenCount,brownCount,blueCount,pinkCount,blackCount,gameLog,currentPosition] = state.values;
+  [scores[0],scores[1],currBreak,playersTurn,turnsRemaining,finalColoursShown,endPlay,gameOver,messageDisplayed,redCount,yellowCount,greenCount,brownCount,blueCount,pinkCount,blackCount,gameLog,currentPosition] = state.values;
+  [scores[2], scores[3]] = state.extraScores ?? [0, 0];
   actions = state.actions.slice();
   boardControls.forEach((el,index) => { el.style.cssText = state.styles[index]; });
   winnerText.textContent = state.winner;
   winnerText.hidden = state.hidden;
-  p1Display.textContent = p1Mod.textContent = p1Score;
-  p2Display.textContent = p2Mod.textContent = p2Score;
+  renderScoreboard();
   turnsMod.textContent = turnsRemaining;
   currBreakDisplay.textContent = currBreak;
   setModCounts();
 }
 function recordChange(handler) {
   return function (...args) {
+    if (gameOver) return;
     past.push(snapshot());
     future.length = 0;
     const result = handler(...args);
+    renderScoreboard();
     saveFrame();
     return result;
   };
 }
 counter_click = recordChange(counter_click);
 striker_click = recordChange(striker_click);
+document.getElementById('advance-turn').addEventListener('click', () => missButton_click());
+document.getElementById('group-scores').addEventListener('click', toggleModal);
 foulButton_click = recordChange(foulButton_click);
 missButton_click = recordChange(missButton_click);
 plus = recordChange(plus);
@@ -1380,16 +1376,20 @@ function performRedo() {
   saveFrame();
 }
 
+const settingsKey = 'carrooka.settings.v1';
 const savedFrameKey = 'carrooka.active-frame.v1';
 
 function saveFrame() {
   try {
+    const settings = { playerNames, teamNames, playerCount, teamsEnabled };
+    localStorage.setItem(settingsKey, JSON.stringify(settings));
     if (gameOver) {
       localStorage.removeItem(savedFrameKey);
     } else {
       localStorage.setItem(savedFrameKey, JSON.stringify({
         current: snapshot(),
-        names: [player1Name, player2Name],
+        names: playerNames.slice(0, 2),
+        settings,
         past,
         future
       }));
@@ -1400,20 +1400,26 @@ function saveFrame() {
 }
 
 function initializeFrame() {
-  reset();
   let saved;
+  let settings;
   try {
     saved = JSON.parse(localStorage.getItem(savedFrameKey));
+    settings = JSON.parse(localStorage.getItem(settingsKey));
   } catch {
-    return;
+    // Storage may be unavailable or contain an unreadable entry.
   }
+  loadSettings(settings);
+  reset();
   if (!saved || !isFrameSnapshot(saved.current) || saved.current.values[7] ||
       !Array.isArray(saved.names) || saved.names.length !== 2 ||
       !saved.names.every(name => typeof name === 'string') ||
       !Array.isArray(saved.past) || !saved.past.every(isFrameSnapshot) ||
       !Array.isArray(saved.future) || !saved.future.every(isFrameSnapshot)) return;
 
-  [player1Name, player2Name] = saved.names;
+  if (!loadSettings(saved.settings)) {
+    loadSettings({ playerCount: 2, teamsEnabled: false, teamNames: defaultTeams,
+      playerNames: [...saved.names, ...defaultPlayers.slice(2)] });
+  }
   orderSwapped = saved.current.orderSwapped;
   setNames();
   restore(saved.current);
@@ -1421,9 +1427,100 @@ function initializeFrame() {
   future = saved.future;
 }
 
+const gameSettings = document.getElementById('game-settings');
+const playerCountInput = document.getElementById('player-count');
+const teamsInput = document.getElementById('play-in-teams');
+const rosterFields = document.getElementById('roster-fields');
+let draftPlayers;
+let draftTeams;
+
+function loadSettings(settings) {
+  if (!settings || ![2, 3, 4].includes(settings.playerCount) ||
+      typeof settings.teamsEnabled !== 'boolean' || (settings.teamsEnabled && settings.playerCount !== 4) ||
+      !Array.isArray(settings.playerNames) || settings.playerNames.length !== 4 ||
+      !settings.playerNames.every(name => typeof name === 'string') ||
+      !Array.isArray(settings.teamNames) || settings.teamNames.length !== 2 ||
+      !settings.teamNames.every(name => typeof name === 'string')) return false;
+
+  ({ playerCount, teamsEnabled, playerNames, teamNames } = settings);
+  return true;
+}
+
+function formatLocked() {
+  return past.length > 0 || future.length > 0 || currentPosition > 0 || gameOver;
+}
+
+function openGameSettings() {
+  draftPlayers = playerNames.slice();
+  draftTeams = teamNames.slice();
+  playerCountInput.value = playerCount;
+  teamsInput.checked = teamsEnabled;
+  const locked = formatLocked();
+  playerCountInput.disabled = teamsInput.disabled = locked;
+  document.getElementById('format-locked').hidden = !locked;
+  renderRosterFields();
+  gameSettings.showModal();
+}
+
+function nameField(label, names, index, fallback) {
+  const field = document.createElement('label');
+  field.textContent = label;
+  const input = document.createElement('input');
+  input.type = 'text';
+  input.value = names[index];
+  input.placeholder = fallback;
+  input.addEventListener('input', () => { names[index] = input.value; });
+  field.append(input);
+  return field;
+}
+
+function renderRosterFields() {
+  const count = Number(playerCountInput.value);
+  document.getElementById('team-option').hidden = count !== 4;
+  const useTeams = count === 4 && teamsInput.checked;
+  rosterFields.replaceChildren();
+
+  if (!useTeams) {
+    for (let index = 0; index < count; index++) {
+      rosterFields.append(nameField(defaultPlayers[index], draftPlayers, index, defaultPlayers[index]));
+    }
+    return;
+  }
+
+  defaultTeams.forEach((team, index) => {
+    const fields = document.createElement('fieldset');
+    const legend = document.createElement('legend');
+    legend.textContent = team;
+    fields.append(legend, nameField('Team name', draftTeams, index, team));
+    for (let member = 0; member < 2; member++) {
+      const seat = index * 2 + member;
+      fields.append(nameField('Player ' + (member + 1), draftPlayers, seat, defaultPlayers[seat]));
+    }
+    rosterFields.append(fields);
+  });
+}
+
+playerCountInput.addEventListener('change', renderRosterFields);
+teamsInput.addEventListener('change', renderRosterFields);
+document.getElementById('game-settings-form').addEventListener('submit', event => {
+  event.preventDefault();
+  if (!formatLocked()) {
+    playerCount = Number(playerCountInput.value);
+    teamsEnabled = playerCount === 4 && teamsInput.checked;
+  }
+  playerNames = draftPlayers.map((name, index) => name.trim() || defaultPlayers[index]);
+  teamNames = draftTeams.map((name, index) => name.trim() || defaultTeams[index]);
+  setNames();
+  renderScoreboard();
+  saveFrame();
+  gameSettings.close();
+});
+
 function isFrameSnapshot(state) {
   return state && typeof state.orderSwapped === 'boolean' &&
     Array.isArray(state.values) && state.values.length === 18 &&
+    (state.extraScores === undefined || (Array.isArray(state.extraScores) &&
+      state.extraScores.length === 2 && state.extraScores.every(Number.isFinite))) &&
     Array.isArray(state.actions) &&
     Array.isArray(state.styles) && state.styles.length === boardControls.length &&
     state.styles.every(style => typeof style === 'string') &&
