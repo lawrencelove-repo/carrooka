@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "carooka-dev",
+  "name": "carrooka-dev",
   "compatibility_date": "2026-11-27",
   "assets": { "directory": "./dist" }
 }
