@@ -1,11 +1,1299 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#122b23">
-  <meta name="description" content="A two-player scorekeeper for Carrooka snooker.">
-  <title>Carrooka Scorekeeper</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carrooka Scorekeeper</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noticia+Text&amp;family=Oswald:wght@400;600&amp;display=swap">
+<style>
+html{font-size:106.25%}*{box-sizing:border-box}body{margin:0;color:#010101;background:white;font:400 1rem/1.857142857 "Noticia Text",serif}h1,h2,h3{font-family:Oswald,sans-serif;font-weight:400;text-transform:uppercase;color:#010101;margin:0}h1{font-size:4.305882rem;line-height:1.1}h3{font-size:32px;line-height:1.2}.elementor-heading-title{line-height:1}.astra-logo-svg{width:250px}img{max-width:100%;height:auto;vertical-align:middle}button{cursor:pointer;border:1px solid #ed2224;color:#ed2224;background:transparent;border-radius:4px;padding:14px 22px;font:600 14px/1 Oswald,sans-serif;text-transform:uppercase;letter-spacing:5px}button:hover,button:focus{color:#fff;background:#ed2224}.modal{overflow:auto;max-height:80vh}#winner-display:empty{display:none}@media(max-width:921px){h1{font-size:40px}h3{font-size:28px}.astra-logo-svg{width:195px}button{font-size:12px}}@media(max-width:544px){h1{font-size:32px}h3{font-size:24px}.astra-logo-svg{width:135px}button{padding:12px 20px;font-size:11px}}
+.dot {
+  height: 50px;
+  width: 50px;
+  background-color: #bbb;
+  border-radius: 50%;
+  display: inline-block;
+  margin-left: 2px;
+  border: 2px solid black;
+}
+
+#red {
+  background-color: #ED2224;
+}
+
+#yellow {
+  background-color: #FFFF00;
+}
+
+#green {
+  background-color: #2C7E49;
+}
+
+#brown {
+  background-color: #7C4633;
+}
+
+#blue {
+  background-color: #0164B0;
+}
+
+#pink {
+  background-color: #FF7DC9;
+}
+
+#black {
+  background-color: #000000;
+}
+
+#striker1, #striker2 {
+  background-color: white;
+  height: 25px;
+  width: 25px;
+}
+
+div.parent {
+width: 80%;
+}
+
+   	div.child{
+        float: left;
+      vertical-align: text-bottom;
+        width: 47%;
+        box-sizing: border-box;
+        /*background: yellow;*/
+        text-align: center;
+        border: 1px solid red;
+        font-size:12px;
+        font-size:2.2rem;
+        font-family:'Oswald',sans-serif;
+        text-shadow: 1px 1px #fff, 2px 2px #909590;
+    }
+	div.child2{
+        float: left;
+    vertical-align: top;
+        width: 47%;
+        box-sizing: border-box;
+        /*background: yellow;*/
+        text-align: center;
+        border: 1px solid red;
+        font-size:12px;
+        font-size:2.2rem;
+        font-family:'Oswald',sans-serif;
+        text-shadow: 1px 1px #fff, 2px 2px #909590;
+    }
+div.stepchild{
+        float: left;
+        width: 6%;
+        box-sizing: border-box;
+        /*background: yellow;*/
+        text-align: center;
+        /*border: 1px solid red;*/
+    }
+.ozzy {
+        font-family:'Oswald',sans-serif;
+        text-shadow: 1px 1px #fff, 2px 2px #909590;
+    }
+}
+.content {
+padding: 0px !important;
+spacing: 0px !important;
+  margin: 0px !important;
+  line-height: 0px !important;
+  height: 10px;
+}
+
+.player {
+  width: 45%
+}
+
+.center {
+margin-left: auto; 
+margin-right: auto;
+}
+
+
+#main {
+  height: 100vh;
+  width: 100%;
+  text-align: center;
+  position: absolute;
+}
+
+#logo {
+  top: 10%;
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  padding: 10px;
+  max-width: 350px;
+}
+
+#logo img {
+  width: 100%;
+}
+
+#darkBack {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.8);
+  width: 100%;
+  height: 100%;
+}
+
+#timeDiv {
+  font-size: 15px;
+  text-transform: uppercase;
+  position: relative;
+  max-width: 325px;
+  background: #fff;
+  width: 85%;
+  margin: 0 auto;
+  top: 50%;
+  padding: 10px;
+  border-radius: 3px;
+  -webkit-box-shadow: 0 8px 16px -8px #adadad;
+  -moz-box-shadow: 0 8px 16px -8px #adadad;
+  box-shadow: 0 8px 16px -8px #adadad;
+  display: inline-block;
+  vertical-align: top;
+  font-weight: 600;
+}
+
+.open {
+  color: #27ae60;
+  border: 2px solid #27ae60;
+}
+
+.closed {
+  color: rgba(231, 76, 60, 0.85);
+  border: 2px solid rgba(231, 76, 60, 0.8);
+}
+
+.viewOpen {
+  font-size: 15px;
+  text-transform: uppercase;
+  position: relative;
+  display: inline-block;
+  vertical-align: top;
+  border: 2px solid rgba(70, 70, 70, 0.7);
+  max-width: 170px;
+  background: #fff;
+  width: 100%;
+  color: rgba(70, 70, 70, 0.8);
+  margin: 0 auto;
+  top: 50%;
+  padding: 10px;
+  border-radius: 3px;
+  -webkit-box-shadow: 0 8px 16px -8px #adadad;
+  -moz-box-shadow: 0 8px 16px -8px #adadad;
+  box-shadow: 0 8px 16px -8px #adadad;
+  cursor: pointer;
+}
+
+.viewOpen i {
+  color: rgba(70, 70, 70, 0.8);
+}
+
+@media all and (max-width: 600px) {
+  #timeDiv {
+    margin-bottom: 20px;
+  }
+}
+
+@media all and (min-width: 601px) {
+  #timeDiv {
+    margin-right: 15px;
+  }
+}
+
+.dateTime {
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+.day {
+  display: inline-block;
+  float: left;
+}
+
+.time {
+  display: inline-block;
+  float: right
+}
+
+.today {
+  color: rgb(200, 85, 39);
+  font-weight: 600;
+}
+
+@media all and (max-height: 420px) {
+  #timeDiv, .viewOpen {
+    top: 60%;
+  }
+}
+/* view hours modal */
+
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(173, 173, 173, 0.5);
+  display: none;
+}
+
+#modal-state {
+  display: none;
+}
+
+#modal-state:checked + .modal-overlay {
+  opacity: 1;
+  animation: fade-in .4s;
+  display: block;
+}
+
+.modal {
+  position: absolute;
+  margin: 0 auto;
+  padding: 30px 25px;
+  background: #fff;
+  right: 0;
+  left: 0;
+  text-align: center;
+  box-shadow: 0px 12px 24px rgba(0, 0, 0, 0.2);
+  max-width: 400px;
+  line-height: 1.8;
+}
+
+
+
+.modal h2 {
+  margin-top: 0;
+  line-height: 25px;
+  font-size: 22px;
+  border-bottom: 1px solid #dce0d8;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  font-weight: 400;
+}
+
+@media all and (max-width: 470px) {
+  .modal {
+    width: 75%;
+  }
+  .modal h2{
+    font-size: 20px;
+  }
+}
+
+#modal-state:checked + .modal-overlay .modal {
+  top: 20%;
+}
+
+.modal-overlay-close {
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.button-close {
+  text-decoration: none;
+  position: absolute;
+  color: #fff;
+  background: #464646;
+  padding: 0px 7px;
+  font-weight: bold;
+  top: 0px;
+  right: 0;
+  cursor: pointer;
+
+}
+
+.modal{overflow:auto;max-height:80vh}
+</style>
 </head>
-<body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body>
+<body itemtype='https://schema.org/WebPage' itemscope='itemscope' onload="reset();">
+
+	
+				<div class="elementor-widget-container center">
+      <h1 style="text-align: center;"><img width="388" height="62"   alt="carrooka logo" src="https://carrooka.com/wp-content/uploads/2021/02/logo.svg" class="custom-logo astra-logo-svg"  />
+      </h1>
+ </div>
+                  
+                  
+
+				<div class="elementor-element elementor-element-730b39c elementor-widget elementor-widget-image" data-id="730b39c" data-element_type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+															<img width="458" height="21"   alt="arrow" srcset="https://carrooka.com/wp-content/uploads/2021/03/arrow-with-black.png 458w, https://carrooka.com/wp-content/uploads/2021/03/arrow-with-black-300x14.png 300w"  src="https://carrooka.com/wp-content/uploads/2021/03/arrow-with-black.png" usemap="#undo-redo-map" sizes="(max-width: 458px) 100vw, 458px" class="attachment-full size-full"  />															</div>
+				</div>    
+<map name="undo-redo-map" id="undo-redo-map">
+<area id="arrow-undo" alt="Undo" title="Undo" onclick="performUndo()" shape="rect" coords="0,0,31,21" style="outline:none;" target="_self"     />
+<area id="arrow-redo" alt="Redo" title="Redo" onclick="performRedo();" shape="rect" coords="427,0,458,21" style="outline:none;" target="_self"     />
+</map>       
+                  
+				<div class="elementor-widget-container" style="text-align: center">     
+          <h1 class="elementor-heading-title elementor-size-default"><span class="dot" id="striker1" onclick="striker_click()"></span>&nbsp;<span id="p1Name" onclick="p1Name_click(this)"></span> - <span id="p2Name" onclick="p2Name_click(this)"></span>&nbsp;<span class="dot" id="striker2" onclick="striker_click()"></span></h1>	
+			<h1 class="elementor-heading-title elementor-size-default" style="font-size: 5em" onclick="toggleModal();"><span id="p1-display">0</span> - <span id="p2-display">0</span></h1>	
+          <h3>Current break: <span id="currBreak">0</span></h3>
+                  </div>
+        
+<br/>
+
+  <div style="width: 100%; text-align: center">
+  <span class="dot" id="red" onclick="counter_click(this)"></span>
+              </div>
+
+
+  <div style="width: 100%; text-align: center">
+  <span class="dot" id="yellow" onclick="counter_click(this)"></span>
+  <span class="dot" id="green" onclick="counter_click(this)"></span>
+  <span class="dot" id="brown" onclick="counter_click(this)"></span>
+  <span class="dot" id="blue" onclick="counter_click(this)"></span>
+  <span class="dot" id="pink" onclick="counter_click(this)"></span>
+  <span class="dot" id="black" onclick="counter_click(this)"></span>
+              </div>
+        
+  <div style="width: 100%; text-align: center">
+ <button id="foulButton" onclick="foulButton_click(this)">Foul</button>&nbsp;&nbsp;&nbsp;<button id="missButton" onclick="missButton_click(this)">Miss</button>
+</div>
+
+<br/>
+<p id="winner-display" style="text-align:center;margin:0" hidden></p>
+  <div style="width: 100%; text-align: center">
+    <button id="reset">Reset</button><br/><br/><br/>
+    <span id="showLog" onclick="showLog_click()">Show Log</span>
+</div>
+
+<div id="main">
+  <label class="viewOpen" for="modal-state" style="visibility: hidden;">Update&nbsp;&nbsp;<i class="fa fa-clock-o"></i></label>
+  <input type="checkbox" name="modal-state" id="modal-state">
+  <div class="modal-overlay">
+    <label for="modal-state" class="modal-overlay-close"></label>
+    <div class="modal">
+      <label class="button-close" for="modal-state">×</label>
+      <h2>Score Modification</h2>
+      <div id="p1Section" class="dateTime">
+        <div class="day">Player 1 Score</div>
+        <div class="time">
+          
+          <svg viewBox="0 0 448 512" width="10" title="minus-square" onclick="minus('p1');">
+            <path d="M400 32H48C21.5 32 0 53.5 0 80v352c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V80c0-26.5-21.5-48-48-48zM92 296c-6.6 0-12-5.4-12-12v-56c0-6.6 5.4-12 12-12h264c6.6 0 12 5.4 12 12v56c0 6.6-5.4 12-12 12H92z" />
+          </svg>
+
+          <span id="p1-mod">0</span>
+            
+            <svg viewBox="0 0 448 512" width="10" title="plus-square" onclick="plus('p1');">
+              <path d="M400 32H48C21.5 32 0 53.5 0 80v352c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V80c0-26.5-21.5-48-48-48zm-32 252c0 6.6-5.4 12-12 12h-92v92c0 6.6-5.4 12-12 12h-56c-6.6 0-12-5.4-12-12v-92H92c-6.6 0-12-5.4-12-12v-56c0-6.6 5.4-12 12-12h92v-92c0-6.6 5.4-12 12-12h56c6.6 0 12 5.4 12 12v92h92c6.6 0 12 5.4 12 12v56z" />
+            </svg>
+          </div>
+      </div>
+      <br>
+      <div id="p2section" class="dateTime">
+        <div class="day">Player 2 Score</div>
+        <div class="time">
+          
+          <svg viewBox="0 0 448 512" width="10" title="minus-square" onclick="minus('p2');">
+            <path d="M400 32H48C21.5 32 0 53.5 0 80v352c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V80c0-26.5-21.5-48-48-48zM92 296c-6.6 0-12-5.4-12-12v-56c0-6.6 5.4-12 12-12h264c6.6 0 12 5.4 12 12v56c0 6.6-5.4 12-12 12H92z" />
+          </svg>
+
+          <span id="p2-mod">0</span>
+            
+            <svg viewBox="0 0 448 512" width="10" title="plus-square" onclick="plus('p2');">
+              <path d="M400 32H48C21.5 32 0 53.5 0 80v352c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V80c0-26.5-21.5-48-48-48zm-32 252c0 6.6-5.4 12-12 12h-92v92c0 6.6-5.4 12-12 12h-56c-6.6 0-12-5.4-12-12v-92H92c-6.6 0-12-5.4-12-12v-56c0-6.6 5.4-12 12-12h92v-92c0-6.6 5.4-12 12-12h56c6.6 0 12 5.4 12 12v92h92c6.6 0 12 5.4 12 12v56z" />
+            </svg>
+          </div>
+      </div>
+      <br>
+      <div id="turnsSection" class="dateTime">
+        <div class="day">Remaining Turns</div>
+         <div class="time">
+          
+          <svg viewBox="0 0 448 512" width="10" title="minus-square" onclick="minus('turns');">
+            <path d="M400 32H48C21.5 32 0 53.5 0 80v352c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V80c0-26.5-21.5-48-48-48zM92 296c-6.6 0-12-5.4-12-12v-56c0-6.6 5.4-12 12-12h264c6.6 0 12 5.4 12 12v56c0 6.6-5.4 12-12 12H92z" />
+          </svg>
+
+          <span id="turnsMod">1</span>
+            
+            <svg viewBox="0 0 448 512" width="10" title="plus-square" onclick="plus('turns');">
+              <path d="M400 32H48C21.5 32 0 53.5 0 80v352c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V80c0-26.5-21.5-48-48-48zm-32 252c0 6.6-5.4 12-12 12h-92v92c0 6.6-5.4 12-12 12h-56c-6.6 0-12-5.4-12-12v-92H92c-6.6 0-12-5.4-12-12v-56c0-6.6 5.4-12 12-12h92v-92c0-6.6 5.4-12 12-12h56c6.6 0 12 5.4 12 12v92h92c6.6 0 12 5.4 12 12v56z" />
+            </svg>
+          </div>
+      </div>
+      <br>
+      <div id="redSection" class="dateTime">
+        <div class="day">Red</div>
+         <div class="time">
+          
+          <svg viewBox="0 0 448 512" width="10" title="minus-square" onclick="minus('red');">
+            <path d="M400 32H48C21.5 32 0 53.5 0 80v352c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V80c0-26.5-21.5-48-48-48zM92 296c-6.6 0-12-5.4-12-12v-56c0-6.6 5.4-12 12-12h264c6.6 0 12 5.4 12 12v56c0 6.6-5.4 12-12 12H92z" />
+          </svg>
+
+          <span id="redMod">0</span>
+            
+            <svg viewBox="0 0 448 512" width="10" title="plus-square" onclick="plus('red');">
+              <path d="M400 32H48C21.5 32 0 53.5 0 80v352c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V80c0-26.5-21.5-48-48-48zm-32 252c0 6.6-5.4 12-12 12h-92v92c0 6.6-5.4 12-12 12h-56c-6.6 0-12-5.4-12-12v-92H92c-6.6 0-12-5.4-12-12v-56c0-6.6 5.4-12 12-12h92v-92c0-6.6 5.4-12 12-12h56c6.6 0 12 5.4 12 12v92h92c6.6 0 12 5.4 12 12v56z" />
+            </svg>
+          </div>
+      </div>
+      <br>
+      <div id="yellowSection" class="dateTime">
+        <div class="day">Yellow</div>
+        <div class="time">
+          
+          <svg viewBox="0 0 448 512" width="10" title="minus-square" onclick="minus('yellow');">
+            <path d="M400 32H48C21.5 32 0 53.5 0 80v352c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V80c0-26.5-21.5-48-48-48zM92 296c-6.6 0-12-5.4-12-12v-56c0-6.6 5.4-12 12-12h264c6.6 0 12 5.4 12 12v56c0 6.6-5.4 12-12 12H92z" />
+          </svg>
+
+          <span id="yellowMod"></span>
+            
+            <svg viewBox="0 0 448 512" width="10" title="plus-square" onclick="plus('yellow');">
+              <path d="M400 32H48C21.5 32 0 53.5 0 80v352c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V80c0-26.5-21.5-48-48-48zm-32 252c0 6.6-5.4 12-12 12h-92v92c0 6.6-5.4 12-12 12h-56c-6.6 0-12-5.4-12-12v-92H92c-6.6 0-12-5.4-12-12v-56c0-6.6 5.4-12 12-12h92v-92c0-6.6 5.4-12 12-12h56c6.6 0 12 5.4 12 12v92h92c6.6 0 12 5.4 12 12v56z" />
+            </svg>
+          </div>
+      </div>
+      <br>
+      <div id="greenSection" class="dateTime">
+        <div class="day">Green</div>
+        <div class="time">
+          
+          <svg viewBox="0 0 448 512" width="10" title="minus-square" onclick="minus('green');">
+            <path d="M400 32H48C21.5 32 0 53.5 0 80v352c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V80c0-26.5-21.5-48-48-48zM92 296c-6.6 0-12-5.4-12-12v-56c0-6.6 5.4-12 12-12h264c6.6 0 12 5.4 12 12v56c0 6.6-5.4 12-12 12H92z" />
+          </svg>
+
+          <span id="greenMod"></span>
+            
+            <svg viewBox="0 0 448 512" width="10" title="plus-square" onclick="plus('green');">
+              <path d="M400 32H48C21.5 32 0 53.5 0 80v352c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V80c0-26.5-21.5-48-48-48zm-32 252c0 6.6-5.4 12-12 12h-92v92c0 6.6-5.4 12-12 12h-56c-6.6 0-12-5.4-12-12v-92H92c-6.6 0-12-5.4-12-12v-56c0-6.6 5.4-12 12-12h92v-92c0-6.6 5.4-12 12-12h56c6.6 0 12 5.4 12 12v92h92c6.6 0 12 5.4 12 12v56z" />
+            </svg>
+          </div>
+      </div>
+      <br>
+      <div id="brownSection" class="dateTime">
+        <div class="day">Brown</div>
+        <div class="time">
+          
+          <svg viewBox="0 0 448 512" width="10" title="minus-square" onclick="minus('brown');">
+            <path d="M400 32H48C21.5 32 0 53.5 0 80v352c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V80c0-26.5-21.5-48-48-48zM92 296c-6.6 0-12-5.4-12-12v-56c0-6.6 5.4-12 12-12h264c6.6 0 12 5.4 12 12v56c0 6.6-5.4 12-12 12H92z" />
+          </svg>
+
+          <span id="brownMod"></span>
+            
+            <svg viewBox="0 0 448 512" width="10" title="plus-square" onclick="plus('brown');">
+              <path d="M400 32H48C21.5 32 0 53.5 0 80v352c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V80c0-26.5-21.5-48-48-48zm-32 252c0 6.6-5.4 12-12 12h-92v92c0 6.6-5.4 12-12 12h-56c-6.6 0-12-5.4-12-12v-92H92c-6.6 0-12-5.4-12-12v-56c0-6.6 5.4-12 12-12h92v-92c0-6.6 5.4-12 12-12h56c6.6 0 12 5.4 12 12v92h92c6.6 0 12 5.4 12 12v56z" />
+            </svg>
+          </div>
+      </div>
+      <br>
+      <div id="blueSection" class="dateTime">
+        <div class="day">Blue</div>
+        <div class="time">
+          
+          <svg viewBox="0 0 448 512" width="10" title="minus-square" onclick="minus('blue');">
+            <path d="M400 32H48C21.5 32 0 53.5 0 80v352c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V80c0-26.5-21.5-48-48-48zM92 296c-6.6 0-12-5.4-12-12v-56c0-6.6 5.4-12 12-12h264c6.6 0 12 5.4 12 12v56c0 6.6-5.4 12-12 12H92z" />
+          </svg>
+
+          <span id="blueMod"></span>
+            
+            <svg viewBox="0 0 448 512" width="10" title="plus-square" onclick="plus('blue');">
+              <path d="M400 32H48C21.5 32 0 53.5 0 80v352c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V80c0-26.5-21.5-48-48-48zm-32 252c0 6.6-5.4 12-12 12h-92v92c0 6.6-5.4 12-12 12h-56c-6.6 0-12-5.4-12-12v-92H92c-6.6 0-12-5.4-12-12v-56c0-6.6 5.4-12 12-12h92v-92c0-6.6 5.4-12 12-12h56c6.6 0 12 5.4 12 12v92h92c6.6 0 12 5.4 12 12v56z" />
+            </svg>
+          </div>
+      </div>
+      <br>
+      <div id="pinkSection" class="dateTime">
+        <div class="day">Pink</div>
+        <div class="time">
+          
+          <svg viewBox="0 0 448 512" width="10" title="minus-square" onclick="minus('pink');">
+            <path d="M400 32H48C21.5 32 0 53.5 0 80v352c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V80c0-26.5-21.5-48-48-48zM92 296c-6.6 0-12-5.4-12-12v-56c0-6.6 5.4-12 12-12h264c6.6 0 12 5.4 12 12v56c0 6.6-5.4 12-12 12H92z" />
+          </svg>
+
+          <span id="pinkMod"></span>
+            
+            <svg viewBox="0 0 448 512" width="10" title="plus-square" onclick="plus('pink');">
+              <path d="M400 32H48C21.5 32 0 53.5 0 80v352c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V80c0-26.5-21.5-48-48-48zm-32 252c0 6.6-5.4 12-12 12h-92v92c0 6.6-5.4 12-12 12h-56c-6.6 0-12-5.4-12-12v-92H92c-6.6 0-12-5.4-12-12v-56c0-6.6 5.4-12 12-12h92v-92c0-6.6 5.4-12 12-12h56c6.6 0 12 5.4 12 12v92h92c6.6 0 12 5.4 12 12v56z" />
+            </svg>
+          </div>
+      </div>
+      <br>
+      <div id="blackSection" class="dateTime">
+        <div class="day">Black</div>
+        <div class="time">
+          
+          <svg viewBox="0 0 448 512" width="10" title="minus-square" onclick="minus('black');">
+            <path d="M400 32H48C21.5 32 0 53.5 0 80v352c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V80c0-26.5-21.5-48-48-48zM92 296c-6.6 0-12-5.4-12-12v-56c0-6.6 5.4-12 12-12h264c6.6 0 12 5.4 12 12v56c0 6.6-5.4 12-12 12H92z" />
+          </svg>
+
+          <span id="blackMod"></span>
+            
+            <svg viewBox="0 0 448 512" width="10" title="plus-square" onclick="plus('black');">
+              <path d="M400 32H48C21.5 32 0 53.5 0 80v352c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V80c0-26.5-21.5-48-48-48zm-32 252c0 6.6-5.4 12-12 12h-92v92c0 6.6-5.4 12-12 12h-56c-6.6 0-12-5.4-12-12v-92H92c-6.6 0-12-5.4-12-12v-56c0-6.6 5.4-12 12-12h92v-92c0-6.6 5.4-12 12-12h56c6.6 0 12 5.4 12 12v92h92c6.6 0 12 5.4 12 12v56z" />
+            </svg>
+          </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+var p1AddButton = document.querySelector("#p1-add");
+var p1MinusButton = document.querySelector("#p1-minus");
+var p2AddButton = document.querySelector("#p2-add");
+var p2MinusButton = document.querySelector("#p2-minus");
+var resetButton = document.querySelector("#reset");
+var p1Display = document.querySelector("#p1-display");
+var p2Display = document.querySelector("#p2-display");
+var currBreakDisplay = document.querySelector("#currBreak");
+
+var p1Mod = document.querySelector("#p1-mod");
+var p2Mod = document.querySelector("#p2-mod");
+var turnsMod = document.querySelector("#turnsMod");
+var redMod = document.querySelector("#redMod");
+var yellowMod = document.querySelector("#yellowMod");
+var greenMod = document.querySelector("#greenMod");
+var brownMod = document.querySelector("#brownMod");
+var blueMod = document.querySelector("#blueMod");
+var pinkMod = document.querySelector("#pinkMod");
+var blackMod = document.querySelector("#blackMod");
+
+var numInput = document.querySelector("input"); //or input[type="number"] if mult inputs
+var winnerText = document.querySelector("#winner-display");
+var p1Name = document.querySelector("#p1Name");
+var p2Name = document.querySelector("#p2Name");
+
+var p1Score = 0;
+var p2Score = 0;
+var currBreak = 0;
+var playersTurn = 'p1';
+var turnsRemaining = 1;
+var finalColoursShown = false;
+var endPlay = false;
+var gameOver = false;
+var messageDisplayed = false;
+
+var gameLog = '';
+var currentPosition = 0;
+var actions = createArray();
+
+var redCount = 15;  // 15 by default
+var yellowCount = 1;
+var greenCount = 1;
+var brownCount = 1;
+var blueCount = 1;
+var pinkCount = 1;
+var blackCount = 1;
+
+var redCounter = document.querySelector("#red");
+var yellowCounter = document.querySelector("#yellow");
+var greenCounter = document.querySelector("#green");
+var brownCounter = document.querySelector("#brown");
+var blueCounter = document.querySelector("#blue");
+var pinkCounter = document.querySelector("#pink");
+var blackCounter = document.querySelector("#black");
+var striker1 = document.querySelector("#striker1");
+var striker2 = document.querySelector("#striker2");
+var foulButton = document.querySelector("#foulButton");
+var missButton = document.querySelector("#missButton");
+
+
+var player1Name = 'Player 1';
+var player2Name = 'Player 2'; 
+
+const capitalize = (s) => {
+  if (typeof s !== 'string') return ''
+  return s.charAt(0).toUpperCase() + s.slice(1)
+}
+
+/*
+p1AddButton.addEventListener("click", function(){
+	if (!gameOver) { 
+		p1Score++;
+		p1Display.textContent = p1Score;
+    p1Mod.textContent = p1Score;
+	}
+})
+
+p1MinusButton.addEventListener("click", function(){
+	if (!gameOver && p1Score > 0) { 
+		p1Score--;
+		p1Display.textContent = p1Score;
+    p1Mod.textContent = p1Score;
+	}
+	if (p1Score <= 0) {
+		alert("You cannot make score a negative number");
+	}
+})
+
+p2AddButton.addEventListener("click", function(){
+	if (!gameOver) {
+		p2Score++;
+		p2Display.textContent = p2Score;
+    p2Mod.textContent = p2Score;
+	}
+})
+
+p2MinusButton.addEventListener("click", function(){
+	if (!gameOver && p2Score > 0) { 
+		p2Score--;
+		p2Display.textContent = p2Score;
+    p2Mod.textContent = p2Score;
+	}
+	if (p2Score <= 0) {
+		alert("You cannot make score a negative number");
+	}
+})
+*/
+
+
+resetButton.addEventListener("click", function(){
+  if (confirm("Are you sure?") == true)   {
+	  reset();
+  } 
+
+})
+
+function reset() {
+  playersTurn = "p1";
+  turnsRemaining = 1;
+  finalColoursShown = false;
+  turnsMod.textContent = turnsRemaining;
+  currBreakDisplay.textContent = 0;
+  hideBonus("p1");
+  hideBonus("p2");
+  winnerText.hidden = true;
+  winnerText.textContent = "";
+  actions = [];
+  past.length = future.length = 0;
+  currentPosition = 0;
+	p1Score = 0; 
+	p2Score = 0;
+  currBreak = 0;
+	p1Display.textContent =0;
+	p2Display.textContent =0;
+	p1Mod.textContent =0;
+	p2Mod.textContent =0;
+	/*winnerText.textContent = "";
+	/*p1Display.classList.remove("winner");
+	p2Display.classList.remove("winner");*/
+	endPlay = false;
+  gameOver = false;
+  messageDisplayed = false;
+  
+  foulButton.style.display = 'inline-block';
+  missButton.style.display = 'inline-block';
+  
+  resetCounters();
+  setNames();
+  
+  striker1.style.display = 'inline-block';
+  striker2.style.display = 'none';
+  
+  gameLog = '';
+  setModCounts();
+}
+
+function counter_click(elem) {
+  
+  updateScore(elem.id);
+  
+  switch(elem.id) {
+    case 'red':
+      //alert(elem.id);
+      
+      if (redCount > 0) {
+        hideRed();
+        showColours();
+      }
+      else if (redCount == 0 && !finalColoursShown)       {
+        hideRed();
+        showColours();  
+        finalColoursShown = true;
+      }
+      else {
+        showColourByCount();
+/*        if (yellowCount > 0) {
+          //alert('counter_click1');
+          showColourByCount();
+        }
+*/      
+      }
+
+      break;
+    default:
+      //alert(elem.id);
+      
+      if (redCount > 0) {
+        showRed();
+        hideColours();
+      }
+      else {
+        endPlay = true;
+        showColourByCount();
+      }
+      break;
+  }
+}
+
+function striker_click() {
+  if (gameOver) return;
+  switchPlayers();
+}
+
+function foulButton_click(elem) {
+  logIt2(playersTurn, 'Foul', 0, 0,  'swapPlayers undoFoul');
+  //setValues(playersTurn, 'Foul', 0, 0);
+  
+  turnsRemaining = 2;
+  turnsMod.textContent = turnsRemaining;
+  
+  hideBonus(playersTurn);
+  switchPlayers();
+  showBonus(playersTurn);
+}
+
+function missButton_click(elem) {
+  logIt2(playersTurn, 'Miss', 0, 0, 'swapPlayers');
+  //setValues(playersTurn, 'Miss', 0, 0);
+  
+  if (turnsRemaining == 2) {
+    turnsRemaining--;
+    hideBonus(playersTurn);
+  }
+  else {
+    hideBonus(playersTurn);
+    switchPlayers();
+    hideBonus(playersTurn);
+    turnsRemaining = 1;
+  }
+  
+  turnsMod.textContent = turnsRemaining;
+  
+  
+}
+
+function p1Name_click(elem) {
+  changeName('Player 1', elem);
+}
+
+function p2Name_click(elem) {
+  changeName('Player 2', elem);
+}
+
+function changeName(name, elem) {
+  //alert(elem.id);
+  var currentName = '';
+  if (name == 'Player 1') {
+    currentName = player1Name;
+  }
+  else {
+    currentName = player2Name;
+  }
+  
+  let newName = prompt("Who is " + name + "?", currentName);
+  let text;
+  if (newName == null || newName == "") {
+    text = "User cancelled the prompt.";
+  } else {
+    if (name == 'Player 1') {
+      player1Name = newName;
+    }
+    else {
+      player2Name = newName;
+    }
+    
+    setNames();
+  }
+}
+
+function showBonus(num) {
+  if(num == 'p1') striker1.style.border = "2px solid red";
+  if(num == 'p2') striker2.style.border = "2px solid red";
+}
+
+function hideBonus(num) {
+  if(num == 'p1') striker1.style.border = "2px solid black";
+  if(num == 'p2') striker2.style.border = "2px solid black";
+}
+
+function switchPlayers() {
+  if (playersTurn == 'p1') {
+		playersTurn = 'p2';
+    striker1.style.display = 'none';
+    striker2.style.display = 'inline-block';
+  }
+  else {
+		playersTurn = 'p1';
+    striker1.style.display = 'inline-block';
+    striker2.style.display = 'none';
+  }
+  
+  currBreak = 0;
+  currBreakDisplay.textContent = currBreak;
+  
+  if (redCount == 0 && !endPlay) {
+    endPlay = true;
+  }
+  
+  // Add logic for single colours
+  if (redCount > 0) {
+    showRed();
+    hideColours();
+  }
+  else {
+    //alert('switchPlayers');
+    showColourByCount();
+  }
+
+}
+
+function setNames() {
+  p1Name.textContent = player1Name;
+  p2Name.textContent = player2Name;
+}
+
+function resetCounters() {
+  redCount = 15;  // 15 by default
+  yellowCount = 1;
+  greenCount = 1;
+  brownCount = 1;
+  blueCount = 1;
+  pinkCount = 1;
+  blackCount = 1;
+  
+  showRed();
+  hideColours();
+}
+
+function hideColours() {
+  //alert('hideColours');
+  yellowCounter.style.display = 'none';
+  greenCounter.style.display = 'none';
+  brownCounter.style.display = 'none';
+  blueCounter.style.display = 'none';
+  pinkCounter.style.display = 'none';
+  blackCounter.style.display = 'none';
+}
+
+function showColours() {
+  yellowCounter.style.display = 'inline-block';
+  greenCounter.style.display = 'inline-block';
+  brownCounter.style.display = 'inline-block';
+  blueCounter.style.display = 'inline-block';
+  pinkCounter.style.display = 'inline-block';
+  blackCounter.style.display = 'inline-block';
+}
+
+function showColourByCount() {
+  hideRed();
+  hideColours();
+  if (yellowCount > 0 && continuePlay(27)) {
+      yellowCounter.style.display = 'inline-block'; // 27
+      return;
+  }
+  else if (greenCount > 0 && continuePlay(25)) {
+      greenCounter.style.display = 'inline-block'; // 25
+      return;
+  }
+  else if (brownCount > 0 && continuePlay(22)) {
+      brownCounter.style.display = 'inline-block'; // 22
+      return;
+  }
+  else if (blueCount > 0 && continuePlay(18)) {
+      blueCounter.style.display = 'inline-block'; // 18
+      return;
+  }
+  else if (pinkCount > 0 && continuePlay(13)) {
+      pinkCounter.style.display = 'inline-block'; // 13
+      return;
+  }
+  else if (blackCount > 0 && continuePlay(7)) {
+      blackCounter.style.display = 'inline-block';  // 7
+      return;
+  }
+  else {
+    //alert('here - SC: ');
+    //alert(blackCount);
+    declareWinner();
+    //DO NOTHING
+  }
+  setModCounts();
+}
+
+function hideRed() {
+  redCounter.style.display = 'none';
+}
+
+function showRed() {
+  redCounter.style.display = 'inline-block';
+}
+
+function updateScore(color) {
+  var points = 0;
+  switch (color) {
+    case 'red':
+      points = 1;
+      redCount--;
+      break;
+    case 'yellow':
+      points = 2;
+      if (redCount === 0 && endPlay) yellowCount--;
+      break;
+    case 'green':
+      points = 3;
+      if (redCount === 0 && endPlay) greenCount--;
+      break;
+    case 'brown':
+      points = 4;
+     if (redCount === 0 && endPlay)  brownCount--;
+      break;
+    case 'blue':
+      points = 5;
+      if (redCount === 0 && endPlay) blueCount--;
+      break;
+    case 'pink':
+      points = 6;
+      if (redCount === 0 && endPlay) pinkCount--;
+      break;
+    case 'black':
+      points = 7;
+      if (redCount === 0 && endPlay) {
+        blackCount--;
+      }
+      break;
+  }
+  //alert(points);
+  
+  if (playersTurn == 'p1') {
+		p1Score += points;
+		p1Display.textContent = p1Score;
+    p1Mod.textContent = p1Score;
+    //if (color != 'red') playersTurn = 'p2';
+    logIt2('p1', capitalize(color), -1, points, capitalize(color) + ' ' + points);
+  }
+  else {
+		p2Score += points;
+		p2Display.textContent = p2Score;
+    p2Mod.textContent = p2Score;
+    //if (color != 'red') playersTurn = 'p1';
+    
+    logIt2('p2', capitalize(color), -1, points, capitalize(color) + ' ' + points);
+  }
+  setModCounts();
+  
+  currBreak += points;
+  currBreakDisplay.textContent = currBreak;
+}
+
+function continuePlay(availablePoints) {
+  if(!endPlay) {
+    return true;
+  }
+  if (!gameOver) {
+    if (Math.abs(p1Score - p2Score) > availablePoints) {
+      // temporary alert during testing
+      var name;
+      if (playersTurn == 'p1') {
+        name = player2Name;
+      }
+      else {
+        name = player1Name;
+      }
+      
+      alert('There are not enough points remianing for ' + name + ' to come back and win.  Game over.');
+      alert(gameLog);
+      messageDisplayed = true;
+      //alert(gameLog);
+      
+      declareWinner() 
+      return false;
+    }
+    else {
+      return true;
+    }
+    
+
+  }
+  else {
+    return false;
+  }
+  //declareWinner() 
+  //return false;
+}
+
+function setModCounts() {
+  redMod.textContent = redCount;
+  yellowMod.textContent = yellowCount;
+  greenMod.textContent = greenCount;
+  brownMod.textContent = brownCount;
+  blueMod.textContent = blueCount;
+  pinkMod.textContent = pinkCount;
+  blackMod.textContent = blackCount;
+}
+
+function declareWinner() {
+  if (gameOver) return;
+  winnerText.hidden = false;
+  gameOver = true;
+  hideRed();
+  hideColours();
+  foulButton.style.display = 'none';
+  missButton.style.display = 'none';
+  
+  if (!messageDisplayed) {
+    alert('Game over.');
+    alert(gameLog);
+  }
+  messageDisplayed = true;
+  
+  if (p1Score === p2Score) {
+    winnerText.textContent = "Draw!";
+  } else if (p1Score > p2Score) {
+    winnerText.textContent = player1Name + " wins!";
+  }
+  else {
+    winnerText.textContent = player2Name + " wins!";
+  }
+}
+
+function logIt(msg) {
+  gameLog += msg + ' (' + p1Score + '-' + p2Score +')\n';
+}
+
+function showLog_click() {
+  alert(gameLog);
+  alert(JSON.stringify(actions));
+}
+
+function minus(val, diff = 0) {
+  
+  if (val == 'p1' && diff > 0) {
+    p1Score -= diff;
+  }
+  else if (val == 'p2' && diff > 0) {
+    p2Score -= diff;
+  }
+  
+  if (val == 'p1') {
+        if (diff == 0) p1Score--;
+        p1Display.textContent = p1Score;
+        p1Mod.textContent = p1Score;
+        if (diff == 0) logIt2('p1', 'Mod [Score -1]', 0, -1, 'undoMod');
+  }
+  else if (val == 'p2') {
+        if (diff == 0) p2Score--;
+        p2Display.textContent = p2Score;
+        p2Mod.textContent = p2Score;
+        if (diff == 0) logIt2('p2', 'Mod [Score -1]', 0, -1, 'undoMod');
+  }
+  else if (val == 'turns') {
+    turnsRemaining--;
+    turnsMod.textContent = turnsRemaining;
+    logIt2(playersTurn, 'Mod [Turns -1]', 0, 0, 'undoMod'); 
+  }
+  else if (val == 'red') {
+        redCount--;
+        redMod.textContent = redCount;
+        logIt2(playersTurn, 'Mod [' + capitalize(val) + ' -1]', -1, 0, 'undoMod');
+    
+  }
+  else if (val == 'yellow') {
+        yellowCount--;
+        yellowMod.textContent = yellowCount;
+        logIt2(playersTurn, 'Mod [' + capitalize(val) + ' -1]', -1, 0, 'undoMod');
+    
+  }
+  else if (val == 'green') {
+        greenCount--;
+        greenMod.textContent = greenCount;
+        logIt2(playersTurn, 'Mod [' + capitalize(val) + ' -1]', -1, 0, 'undoMod');
+    
+  }
+  else if (val == 'brown') {
+        brownCount--;
+        brownMod.textContent = brownCount;
+        logIt2(playersTurn, 'Mod [' + capitalize(val) + ' -1]', -1, 0, 'undoMod');
+    
+  }
+  else if (val == 'blue') {
+        blueCount--;
+        blueMod.textContent = blueCount;
+        logIt2(playersTurn, 'Mod [' + capitalize(val) + ' -1]', -1, 0, 'undoMod');
+    
+  }
+  else if (val == 'pink') {
+        pinkCount--;
+        pinkMod.textContent = pinkCount;
+        logIt2(playersTurn, 'Mod [' + capitalize(val) + ' -1]', -1, 0, 'undoMod');
+    
+  }
+  else if (val == 'black') {
+        blackCount--;
+        blackMod.textContent = blackCount;
+        logIt2(playersTurn, 'Mod [' + capitalize(val) + ' -1]', -1, 0, 'undoMod');
+    
+  }
+  
+  setModCounts();
+}
+
+function plus(val) {
+
+  if (val == 'p1') {
+        p1Score++;
+        p1Display.textContent = p1Score;
+        p1Mod.textContent = p1Score;
+        logIt2('P1', 'Mod [Score +1]', 0, 1, 'undoMod');
+  }
+  else if (val == 'p2') {
+        p2Score++;
+        p2Display.textContent = p2Score;
+        p2Mod.textContent = p2Score;
+        logIt2('P2', 'Mod [Score +1]', 0, 1, 'undoMod');
+  }
+  else if (val == 'turns') {
+    turnsRemaining++;
+    turnsMod.textContent = turnsRemaining;
+    logIt2(playersTurn, 'Mod [Turns +1]', 0, 0, 'undoMod');
+    
+  }
+  else if (val == 'red') {
+        redCount++;
+        redMod.textContent = redCount;
+        logIt2(playersTurn, 'Mod [' + capitalize(val) + ' +1]', 1, 0, 'undoMod');
+    
+  }
+  else if (val == 'yellow') {
+        yellowCount++;
+        yellowMod.textContent = yellowCount;
+        logIt2(playersTurn, 'Mod [' + capitalize(val) + ' +1]', 1, 0, 'undoMod');
+    
+  }
+  else if (val == 'green') {
+        greenCount++;
+        greenMod.textContent = greenCount;
+        logIt2(playersTurn, 'Mod [' + capitalize(val) + ' +1]', 1, 0, 'undoMod');
+    
+  }
+  else if (val == 'brown') {
+        brownCount++;
+        brownMod.textContent = brownCount;
+        logIt2(playersTurn, 'Mod [' + capitalize(val) + ' +1]', 1, 0, 'undoMod');
+    
+  }
+  else if (val == 'blue') {
+        blueCount++;
+        blueMod.textContent = blueCount;
+        logIt2(playersTurn, 'Mod [' + capitalize(val) + ' +1]', 1, 0, 'undoMod');
+    
+  }
+  else if (val == 'pink') {
+        pinkCount++;
+        pinkMod.textContent = pinkCount;
+        logIt2(playersTurn, 'Mod [' + capitalize(val) + ' +1]', 1, 0, 'undoMod');
+    
+  }
+  else if (val == 'black') {
+        blackCount++;
+        blackMod.textContent = blackCount;
+        logIt2(playersTurn, 'Mod [' + capitalize(val) + ' +1]', 1, 0, 'undoMod');
+    
+  }
+  
+  setModCounts();
+}
+
+function toggleModal() {
+  var modalState = document.querySelector("#modal-state");
+  //alert(modalState);
+  modalState.checked = true;
+}
+
+function logIt2(player, action, cc, sc, undo) {
+  logIt(capitalize(player) + ' ' + action);
+  setValues(player, action, cc, sc, undo);
+}
+
+function setValues(player, action, cc, sc, undo) {
+  if (currentPosition < (actions.length-1)) {
+    actions.splice(currentPosition, actions.length-currentPosition);
+  }
+
+  actions.push([player, action, cc, sc, undo]);
+  currentPosition = actions.length;
+  
+  //alert(actions);
+  //showActions();
+  //alert(JSON.stringify(actions));
+}
+
+
+function createArray(length) {
+    var arr = new Array(length || 0),
+        i = length;
+
+    if (arguments.length > 1) {
+        var args = Array.prototype.slice.call(arguments, 1);
+        while(i--) arr[length-1 - i] = createArray.apply(this, args);
+    }
+
+    return arr;
+}
+
+var past = [], future = [];
+var boardControls = [redCounter, yellowCounter, greenCounter, brownCounter, blueCounter, pinkCounter, blackCounter, striker1, striker2, foulButton, missButton, winnerText];
+function snapshot() {
+  return { values: [p1Score,p2Score,currBreak,playersTurn,turnsRemaining,finalColoursShown,endPlay,gameOver,messageDisplayed,redCount,yellowCount,greenCount,brownCount,blueCount,pinkCount,blackCount,gameLog,currentPosition],
+    actions: actions.slice(), styles: boardControls.map(el => el.style.cssText), winner: winnerText.textContent, hidden: winnerText.hidden };
+}
+function restore(state) {
+  [p1Score,p2Score,currBreak,playersTurn,turnsRemaining,finalColoursShown,endPlay,gameOver,messageDisplayed,redCount,yellowCount,greenCount,brownCount,blueCount,pinkCount,blackCount,gameLog,currentPosition] = state.values;
+  actions = state.actions.slice();
+  boardControls.forEach((el,index) => { el.style.cssText = state.styles[index]; });
+  winnerText.textContent = state.winner;
+  winnerText.hidden = state.hidden;
+  p1Display.textContent = p1Mod.textContent = p1Score;
+  p2Display.textContent = p2Mod.textContent = p2Score;
+  turnsMod.textContent = turnsRemaining;
+  currBreakDisplay.textContent = currBreak;
+  setModCounts();
+}
+function recordChange(handler) {
+  return function (...args) {
+    past.push(snapshot());
+    future.length = 0;
+    return handler(...args);
+  };
+}
+counter_click = recordChange(counter_click);
+striker_click = recordChange(striker_click);
+foulButton_click = recordChange(foulButton_click);
+missButton_click = recordChange(missButton_click);
+plus = recordChange(plus);
+minus = recordChange(minus);
+function performUndo() {
+  if (!past.length) return alert('There is nothing to undo.');
+  future.push(snapshot());
+  restore(past.pop());
+}
+function performRedo() {
+  if (!future.length) return alert('There is nothing to redo.');
+  past.push(snapshot());
+  restore(future.pop());
+}
+
+</script>
+</body>
 </html>
