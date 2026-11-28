@@ -340,6 +340,16 @@ margin-right: auto;
 }
 #swap-turn-order-dialog::backdrop { background: rgba(173, 173, 173, .5); }
 #swap-turn-order-dialog h2 { font-size: 22px; }
+@media (min-width: 768px) {
+  img[usemap="#undo-redo-map"] {
+    display: block;
+    margin-inline: auto;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1366px) and (orientation: landscape) {
+  .player-names { font-size: clamp(2rem, 4vw, 3rem); overflow-wrap: anywhere; }
+}
 </style>
 </head>
 <body itemtype='https://schema.org/WebPage' itemscope='itemscope' onload="reset();">
@@ -362,7 +372,7 @@ margin-right: auto;
 </map>       
                   
 				<div class="elementor-widget-container" style="text-align: center">     
-          <h1 class="elementor-heading-title elementor-size-default"><span class="dot" id="striker1" onclick="striker_click()"></span>&nbsp;<span id="p1Name" onclick="p1Name_click(this)"></span> <button type="button" id="swap-turn-order" aria-label="Swap turn order" aria-haspopup="dialog" onclick="openSwapTurnOrder()">-</button> <span id="p2Name" onclick="p2Name_click(this)"></span>&nbsp;<span class="dot" id="striker2" onclick="striker_click()"></span></h1>	
+          <h1 class="elementor-heading-title elementor-size-default player-names"><span class="dot" id="striker1" onclick="striker_click()"></span>&nbsp;<span id="p1Name" onclick="p1Name_click(this)"></span> <button type="button" id="swap-turn-order" aria-label="Swap turn order" aria-haspopup="dialog" onclick="openSwapTurnOrder()">-</button> <span id="p2Name" onclick="p2Name_click(this)"></span>&nbsp;<span class="dot" id="striker2" onclick="striker_click()"></span></h1>	
 			<h1 class="elementor-heading-title elementor-size-default" style="font-size: 5em" onclick="toggleModal();"><span id="p1-display">0</span> - <span id="p2-display">0</span></h1>	
           <h3>Current break: <span id="currBreak">0</span></h3>
                   </div>
