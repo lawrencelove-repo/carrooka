@@ -352,7 +352,7 @@ margin-right: auto;
 }
 </style>
 </head>
-<body itemtype='https://schema.org/WebPage' itemscope='itemscope' onload="reset();">
+<body itemtype='https://schema.org/WebPage' itemscope='itemscope' onload="initializeFrame();">
 
 	
 				<div class="elementor-widget-container center">
@@ -697,6 +697,7 @@ p2MinusButton.addEventListener("click", function(){
 resetButton.addEventListener("click", function(){
   if (confirm("Are you sure?") == true)   {
 	  reset();
+    saveFrame();
   } 
 
 })
@@ -851,6 +852,7 @@ function changeName(name, elem) {
     }
     
     setNames();
+    saveFrame();
   }
 }
 
@@ -1320,6 +1322,7 @@ function confirmSwapTurnOrder() {
   p2Display.textContent = p2Mod.textContent = p2Score;
   logIt('Swapped player order: ' + player1Name + ' / ' + player2Name);
   swapDialog.close();
+  saveFrame();
 }
 
 var boardControls = [redCounter, yellowCounter, greenCounter, brownCounter, blueCounter, pinkCounter, blackCounter, striker1, striker2, foulButton, missButton, winnerText];
@@ -1344,7 +1347,9 @@ function recordChange(handler) {
   return function (...args) {
     past.push(snapshot());
     future.length = 0;
-    return handler(...args);
+    const result = handler(...args);
+    saveFrame();
+    return result;
   };
 }
 counter_click = recordChange(counter_click);
@@ -1357,11 +1362,63 @@ function performUndo() {
   if (!past.length) return alert('There is nothing to undo.');
   future.push(snapshot());
   restore(past.pop());
+  saveFrame();
 }
 function performRedo() {
   if (!future.length) return alert('There is nothing to redo.');
   past.push(snapshot());
   restore(future.pop());
+  saveFrame();
+}
+
+const savedFrameKey = 'carrooka.active-frame.v1';
+
+function saveFrame() {
+  try {
+    if (gameOver) {
+      localStorage.removeItem(savedFrameKey);
+    } else {
+      localStorage.setItem(savedFrameKey, JSON.stringify({
+        current: snapshot(),
+        names: [player1Name, player2Name],
+        past,
+        future
+      }));
+    }
+  } catch {
+    // The frame remains playable when browser storage is unavailable.
+  }
+}
+
+function initializeFrame() {
+  reset();
+  let saved;
+  try {
+    saved = JSON.parse(localStorage.getItem(savedFrameKey));
+  } catch {
+    return;
+  }
+  if (!saved || !isFrameSnapshot(saved.current) || saved.current.values[7] ||
+      !Array.isArray(saved.names) || saved.names.length !== 2 ||
+      !saved.names.every(name => typeof name === 'string') ||
+      !Array.isArray(saved.past) || !saved.past.every(isFrameSnapshot) ||
+      !Array.isArray(saved.future) || !saved.future.every(isFrameSnapshot)) return;
+
+  [player1Name, player2Name] = saved.names;
+  orderSwapped = saved.current.orderSwapped;
+  setNames();
+  restore(saved.current);
+  past = saved.past;
+  future = saved.future;
+}
+
+function isFrameSnapshot(state) {
+  return state && typeof state.orderSwapped === 'boolean' &&
+    Array.isArray(state.values) && state.values.length === 18 &&
+    Array.isArray(state.actions) &&
+    Array.isArray(state.styles) && state.styles.length === boardControls.length &&
+    state.styles.every(style => typeof style === 'string') &&
+    typeof state.winner === 'string' && typeof state.hidden === 'boolean';
 }
 
 </script>
