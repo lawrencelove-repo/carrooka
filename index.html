@@ -340,12 +340,6 @@ margin-right: auto;
 }
 #swap-turn-order-dialog::backdrop { background: rgba(173, 173, 173, .5); }
 #swap-turn-order-dialog h2 { font-size: 22px; }
-@media (min-width: 768px) {
-  img[usemap="#undo-redo-map"] {
-    display: block;
-    margin-inline: auto;
-  }
-}
 
 @media (min-width: 768px) and (max-width: 1366px) and (orientation: landscape) {
   .player-names { font-size: clamp(2rem, 4vw, 3rem); overflow-wrap: anywhere; }
@@ -359,10 +353,36 @@ margin-right: auto;
 }
 .player-label > .dot { flex: none; }
 #swap-turn-order { vertical-align: middle; }
-.scorekeeper-heading { position: relative; padding-inline: 54px; }
-#open-settings {
+.scorekeeper-heading { display: grid; }
+.history-arrows {
+  position: relative;
+  display: grid;
+  align-items: center;
+  width: min(100%, 458px);
+  min-height: 44px;
+  margin-inline: auto;
+}
+.history-arrows img { display: block; width: 100%; }
+.history-arrows button {
   position: absolute;
-  inset: 0 8px auto auto;
+  top: 0;
+  width: 44px;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+#arrow-undo { left: 0; }
+#arrow-redo { right: 0; }
+.history-arrows button:focus-visible, #open-settings:focus-visible {
+  outline: 2px solid #333;
+  outline-offset: -2px;
+}
+#open-settings {
+  justify-self: end;
+  margin-right: 8px;
+  border: 0;
+  background: transparent;
   min-width: 44px;
   min-height: 44px;
   padding: 0;
@@ -410,14 +430,11 @@ margin-right: auto;
                   
                   
 
-				<div class="elementor-element elementor-element-730b39c elementor-widget elementor-widget-image" data-id="730b39c" data-element_type="widget" data-widget_type="image.default">
-				<div class="elementor-widget-container">
-															<img width="458" height="21"   alt="arrow" srcset="https://carrooka.com/wp-content/uploads/2021/03/arrow-with-black.png 458w, https://carrooka.com/wp-content/uploads/2021/03/arrow-with-black-300x14.png 300w"  src="https://carrooka.com/wp-content/uploads/2021/03/arrow-with-black.png" usemap="#undo-redo-map" sizes="(max-width: 458px) 100vw, 458px" class="attachment-full size-full"  />															</div>
-				</div>    
-<map name="undo-redo-map" id="undo-redo-map">
-<area id="arrow-undo" alt="Undo" title="Undo" onclick="performUndo()" shape="rect" coords="0,0,31,21" style="outline:none;" target="_self"     />
-<area id="arrow-redo" alt="Redo" title="Redo" onclick="performRedo();" shape="rect" coords="427,0,458,21" style="outline:none;" target="_self"     />
-</map>       
+				<div class="history-arrows">
+  <img width="458" height="21"   alt="" srcset="https://carrooka.com/wp-content/uploads/2021/03/arrow-with-black.png 458w, https://carrooka.com/wp-content/uploads/2021/03/arrow-with-black-300x14.png 300w"  src="https://carrooka.com/wp-content/uploads/2021/03/arrow-with-black.png" sizes="(max-width: 458px) 100vw, 458px" class="attachment-full size-full"  />
+  <button id="arrow-undo" type="button" aria-label="Undo" title="Undo" onclick="performUndo()"></button>
+  <button id="arrow-redo" type="button" aria-label="Redo" title="Redo" onclick="performRedo()"></button>
+</div>       
                   
 				<div class="elementor-widget-container" style="text-align: center">     
           <div id="two-player-scores">
