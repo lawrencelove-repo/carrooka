@@ -6,7 +6,7 @@
 <title>Carrooka Scorekeeper</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noticia+Text&amp;family=Oswald:wght@400;600&amp;display=swap">
 <style>
-html{font-size:106.25%}*{box-sizing:border-box}body{margin:0;color:#010101;background:white;font:400 1rem/1.857142857 "Noticia Text",serif}h1,h2,h3{font-family:Oswald,sans-serif;font-weight:400;text-transform:uppercase;color:#010101;margin:0}h1{font-size:4.305882rem;line-height:1.1}h3{font-size:32px;line-height:1.2}.elementor-heading-title{line-height:1}.astra-logo-svg{width:250px}img{max-width:100%;height:auto;vertical-align:middle}button{cursor:pointer;border:1px solid #ed2224;color:#ed2224;background:transparent;border-radius:4px;padding:14px 22px;font:600 14px/1 Oswald,sans-serif;text-transform:uppercase;letter-spacing:5px}button:hover,button:focus{color:#fff;background:#ed2224}.modal{overflow:auto;max-height:80vh}#winner-display:empty{display:none}@media(max-width:921px){h1{font-size:40px}h3{font-size:28px}.astra-logo-svg{width:195px}button{font-size:12px}}@media(max-width:544px){h1{font-size:32px}h3{font-size:24px}.astra-logo-svg{width:135px}button{padding:12px 20px;font-size:11px}}
+html{font-size:106.25%}*{box-sizing:border-box}body{margin:0;color:#010101;background:#f5f0e6 url("assets/paper4.jpg") center / cover no-repeat fixed;font:400 1rem/1.857142857 "Noticia Text",serif;min-height:100vh}h1,h2,h3{font-family:Oswald,sans-serif;font-weight:400;text-transform:uppercase;color:#010101;margin:0}h1{font-size:4.305882rem;line-height:1.1}h3{font-size:32px;line-height:1.2}.elementor-heading-title{line-height:1}.astra-logo-svg{width:250px}img{max-width:100%;height:auto;vertical-align:middle}button{cursor:pointer;border:1px solid #ed2224;color:#ed2224;background:transparent;border-radius:4px;padding:14px 22px;font:600 14px/1 Oswald,sans-serif;text-transform:uppercase;letter-spacing:5px}button:hover,button:focus{color:#fff;background:#ed2224}.modal{overflow:auto;max-height:80vh}#winner-display:empty{display:none}@media(max-width:921px){h1{font-size:40px}h3{font-size:28px}.astra-logo-svg{width:195px}button{font-size:12px}}@media(max-width:544px){h1{font-size:32px}h3{font-size:24px}.astra-logo-svg{width:135px}button{padding:12px 20px;font-size:11px}}
 .dot {
   height: 50px;
   width: 50px;
@@ -93,7 +93,6 @@ div.stepchild{
         font-family:'Oswald',sans-serif;
         text-shadow: 1px 1px #fff, 2px 2px #909590;
     }
-}
 .content {
 padding: 0px !important;
 spacing: 0px !important;
@@ -340,11 +339,9 @@ margin-right: auto;
 }
 #swap-turn-order-dialog::backdrop { background: rgba(173, 173, 173, .5); }
 #swap-turn-order-dialog h2 { font-size: 22px; }
-@media (min-width: 768px) {
-  img[usemap="#undo-redo-map"] {
-    display: block;
-    margin-inline: auto;
-  }
+img[usemap="#undo-redo-map"] {
+  display: block;
+  margin-inline: auto;
 }
 
 @media (min-width: 768px) and (max-width: 1366px) and (orientation: landscape) {
@@ -375,7 +372,52 @@ margin-right: auto;
 #game-settings label[hidden] { display: none; }
 #game-settings input[type="text"] { width: 62%; min-width: 0; font: inherit; }
 #game-settings fieldset { margin: 8px 0; }
-.settings-actions { display: flex; justify-content: end; gap: 8px; }
+#format-locked { margin: 10px 0 0; font-size: .92rem; color: #555; }
+.settings-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #ddd;
+}
+.settings-secondary { display: grid; gap: 2px; }
+#game-settings .settings-reset,
+#game-settings .settings-log {
+  border: 0;
+  background: transparent;
+  padding: 4px 0;
+  min-height: 0;
+  letter-spacing: normal;
+  text-transform: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+#game-settings .settings-reset {
+  color: #ed2224;
+  font: 600 14px/1.4 Oswald, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+#game-settings .settings-reset:hover,
+#game-settings .settings-reset:focus {
+  background: transparent;
+  text-decoration: underline;
+}
+#game-settings .settings-log {
+  color: #666;
+  font-size: .88rem;
+  text-decoration: underline;
+}
+#game-settings .settings-log:hover,
+#game-settings .settings-log:focus {
+  color: #010101;
+  background: transparent;
+}
+.settings-actions { display: flex; gap: 8px; margin-left: auto; }
 #group-scores {
   display: grid;
   grid-template-columns: repeat(var(--score-columns, 2), minmax(0, 1fr));
@@ -451,10 +493,6 @@ margin-right: auto;
 
 <br/>
 <p id="winner-display" style="text-align:center;margin:0" hidden></p>
-  <div style="width: 100%; text-align: center">
-    <button id="reset">Reset</button><br/><br/><br/>
-    <span id="showLog" onclick="showLog_click()">Show Log</span>
-</div>
 
 <div id="main">
   <label class="viewOpen" for="modal-state" style="visibility: hidden;">Update&nbsp;&nbsp;<i class="fa fa-clock-o"></i></label>
@@ -608,11 +646,17 @@ margin-right: auto;
       </select>
     </label>
     <label id="team-option">Play in two teams of two <input type="checkbox" id="play-in-teams"></label>
-    <p id="format-locked" hidden>Reset the frame to change the number of players or switch team mode.</p>
+    <p id="format-locked" hidden>Start a new frame to change the number of players or switch team mode.</p>
     <div id="roster-fields"></div>
-    <div class="settings-actions">
-      <button type="button" onclick="gameSettings.close()">Cancel</button>
-      <button type="submit">Save</button>
+    <div class="settings-footer">
+      <div class="settings-secondary">
+        <button type="button" id="reset" class="settings-reset">Reset frame</button>
+        <button type="button" id="showLog" class="settings-log" onclick="showLog_click()">Show log</button>
+      </div>
+      <div class="settings-actions">
+        <button type="button" onclick="gameSettings.close()">Cancel</button>
+        <button type="submit">Save</button>
+      </div>
     </div>
   </form>
 </dialog>
@@ -697,11 +741,11 @@ const capitalize = (s) => {
 }
 
 resetButton.addEventListener("click", function(){
-  if (confirm("Are you sure?") == true)   {
+  if (confirm("Reset this frame? Scores and shot history will be cleared.") == true) {
 	  reset();
     saveFrame();
-  } 
-
+    gameSettings.close();
+  }
 })
 
 function reset() {

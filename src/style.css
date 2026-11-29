@@ -8,7 +8,16 @@
   --brass: #e8c785;
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: radial-gradient(ellipse at top, #244939, transparent 62rem); }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #f5f0e6;
+  background-image: url("../assets/paper4.jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
 main { width: min(880px, 100%); margin: auto; padding: clamp(16px, 4vw, 42px); }
 header, .table-heading, footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 h1, h2, p { margin: 0; }
